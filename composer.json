@@ -5,9 +5,9 @@
     "license": "MIT",
     "authors": [
         {
-        "name": "virusphp",
-        "email": "packercyber@gmail.com"
-    t     }
+            "name": "virusphp",
+            "email": "packercyber@gmail.com"
+        }
     ],
     "autoload": {
         "psr-4": {
