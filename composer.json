@@ -1,0 +1,30 @@
+{
+    "name": "rsudkraton/sso-client",
+    "description": "Laravel SSO Client for RSUD Kraton Internal Applications",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+        "name": "virusphp",
+        "email": "packercyber@gmail.com"
+    t     }
+    ],
+    "autoload": {
+        "psr-4": {
+            "RsudKraton\\SsoClient\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RsudKraton\\SsoClient\\Providers\\SsoClientServiceProvider"
+            ]
+        }
+    },
+    "require": {
+        "php": "^7.3|^8.0|^8.1|^8.2|^8.3",
+        "illuminate/support": "*",
+        "illuminate/http": "*",
+        "illuminate/routing": "*"
+    }
+}
