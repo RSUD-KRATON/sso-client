@@ -28,6 +28,24 @@ class SsoClientController extends Controller
     }
 
     /**
+     * Redirect pengguna ke halaman ganti password SSO Pusat
+     */
+    public function changePassword()
+    {
+        if (!Auth::check()) {
+            return redirect()->route('sso.login');
+        }
+
+        $ssoUrl = config('sso-client.server_url') . '/profile/change-password';
+        $query = http_build_query([
+            'client_id' => config('sso-client.client_id'),
+            'callback' => config('sso-client.callback_url'),
+        ]);
+
+        return redirect($ssoUrl . '?' . $query);
+    }
+
+    /**
      * Tangani rute callback dari SSO Pusat
      */
     public function callback(Request $request)
