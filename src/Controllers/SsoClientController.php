@@ -73,7 +73,7 @@ class SsoClientController extends Controller
     }
 
     /**
-     * Keluar dari aplikasi klien (Local Logout)
+     * Keluar dari aplikasi klien (Single Logout - SLO)
      */
     public function logout(Request $request)
     {
@@ -81,6 +81,11 @@ class SsoClientController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect(config('sso-client.redirect_after_logout'));
+        $ssoLogoutUrl = rtrim(config('sso-client.server_url'), '/') . '/sso/logout';
+        $query = http_build_query([
+            'callback' => config('sso-client.redirect_after_logout'),
+        ]);
+
+        return redirect($ssoLogoutUrl . '?' . $query);
     }
 }
